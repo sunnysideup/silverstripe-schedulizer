@@ -3,7 +3,6 @@
 namespace Sunnysideup\Schedulizer\Admin;
 
 use SilverStripe\Admin\ModelAdmin;
-use SilverStripe\ORM\FieldType\DBDatetime;
 use Sunnysideup\Schedulizer\Model\ConfiguredSchedule;
 
 /**

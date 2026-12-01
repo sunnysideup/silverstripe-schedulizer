@@ -54,13 +54,13 @@ class ScheduleRangeDay extends ScheduleRange
     {
         $nextRunDateTime = $this->getScheduleDateTime();
 
-        if ($nextRunDateTime) {
+        if ($nextRunDateTime instanceof \DateTime) {
             $i = 0; //In case getDays is corrupt exit after 7 tries.
 
             while (! in_array($nextRunDateTime->format('d'), $this->getDays(), true) && $i < 7) {
                 $nextRunDateTime->add(new DateInterval('P1D'));
                 //Reset the start time
-                list($h, $m, $s) = explode(':', $this->StartTime);
+                [$h, $m, $s] = explode(':', $this->StartTime);
                 $nextRunDateTime->setTime($h, $m, $s);
                 $i++;
             }
