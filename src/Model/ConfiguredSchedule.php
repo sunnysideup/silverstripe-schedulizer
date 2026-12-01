@@ -2,11 +2,11 @@
 
 namespace Sunnysideup\Schedulizer\Model;
 
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
 use DateTime;
 
 
 use SilverStripe\Forms\LiteralField;
-use SilverStripe\Forms\RequiredFields;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\FieldType\DBDatetime;
 use SilverStripe\View\Requirements;
@@ -80,7 +80,7 @@ class ConfiguredSchedule extends DataObject
             }
         }
 
-        if (empty($ranges)) {
+        if ($ranges === []) {
             $this->currentSchedule = 'None';
             return null;
         }
@@ -109,7 +109,7 @@ class ConfiguredSchedule extends DataObject
         // now, let's check the day based precedence
         $scheduleRangesOrder = $this->config()->get('schedule_range_precedence');
         foreach ($scheduleRangesOrder as $schedulerange) {
-            $comparisonRange = isset($candidates[$schedulerange]) ? $candidates[$schedulerange] : null;
+            $comparisonRange = $candidates[$schedulerange] ?? null;
             if ($comparisonRange) {
                 $return = $comparisonRange;
                 $this->currentSchedule = $schedulerange;
@@ -119,19 +119,18 @@ class ConfiguredSchedule extends DataObject
 
         // otherwise, we just take the next available time regardless of source
         if ($return === null) {
-            if (! empty($candidates)) {
+            if ($candidates !== []) {
                 $return = current($candidates);
-                reset($candidates);
-                $this->currentSchedule = key($candidates);
+                $this->currentSchedule = array_key_first($candidates);
             }
         }
 
         return $return;
     }
 
-    public function getCMSValidator() : RequiredFields
+    public function getCMSValidator() : RequiredFieldsValidator
     {
-        return new RequiredFields([
+        return RequiredFieldsValidator::create([
             'Title',
         ]);
     }

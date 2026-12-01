@@ -3,7 +3,6 @@
 namespace Sunnysideup\Schedulizer\Model\ScheduleRange;
 
 use SilverStripe\Forms\DropdownField;
-use Sunnysideup\Schedulizer\Model\ScheduleRange;
 /**
  * A date range class that can hold:
  * - specific date range (e.g 01/01/2015 to 29/01/2015

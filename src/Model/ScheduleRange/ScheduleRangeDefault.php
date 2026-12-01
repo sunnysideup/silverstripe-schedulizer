@@ -1,7 +1,6 @@
 <?php
 
 namespace Sunnysideup\Schedulizer\Model\ScheduleRange;
-use Sunnysideup\Schedulizer\Model\ScheduleRange;
 /**
  * A date range class that can hold:
  * - specific date range (e.g 01/01/2015 to 29/01/2015
@@ -15,7 +14,7 @@ class ScheduleRangeDefault extends ScheduleRangeDay
 
     private static $table_name = 'ScheduleRangeDefault';
 
-    public function onBeforeWrite()
+    protected function onBeforeWrite()
     {
         parent::onBeforeWrite();
         $this->ApplicableDays = 'Mon,Tue,Wed,Thu,Fri,Sat,Sun';

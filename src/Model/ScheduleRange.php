@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\Schedulizer\Model;
 
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
 use DateInterval;
 
 
@@ -15,7 +16,6 @@ use SilverStripe\Core\ClassInfo;
 use SilverStripe\Forms\DateField;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\ReadonlyField;
-use SilverStripe\Forms\RequiredFields;
 use SilverStripe\Forms\TextField;
 use SilverStripe\ORM\DataObject;
 use SilverStripe\ORM\FieldType\DBDatetime;
@@ -84,7 +84,7 @@ class ScheduleRange extends DataObject
         );
 
         if ($this->ID === null) {
-            foreach ($fields->dataFields() as $field) {
+            foreach ($fields->getDataFields() as $field) {
                 //delete all included fields
                 $fields->removeByName($field->Name);
             }
@@ -97,7 +97,7 @@ class ScheduleRange extends DataObject
             $fields->addFieldToTab('Root.Main', ReadonlyField::create('ClassName', 'Type'));
         }
 
-        if ($this->ClassName === __CLASS__) {
+        if ($this->ClassName === self::class) {
             $fields->removeByName('ApplicableDays');
         }
 
@@ -117,7 +117,7 @@ class ScheduleRange extends DataObject
                 'EndDate',
             ];
         }
-        return new RequiredFields($fields);
+        return RequiredFieldsValidator::create($fields);
     }
 
     /**
