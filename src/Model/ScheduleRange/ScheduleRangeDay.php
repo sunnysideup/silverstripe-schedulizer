@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\Schedulizer\Model\ScheduleRange;
 
+use DateTime;
 use DateInterval;
 use SilverStripe\Forms\CheckboxSetField;
 use Sunnysideup\Schedulizer\Model\ScheduleRange;
@@ -54,7 +55,7 @@ class ScheduleRangeDay extends ScheduleRange
     {
         $nextRunDateTime = $this->getScheduleDateTime();
 
-        if ($nextRunDateTime instanceof \DateTime) {
+        if ($nextRunDateTime instanceof DateTime) {
             $i = 0; //In case getDays is corrupt exit after 7 tries.
 
             while (! in_array($nextRunDateTime->format('d'), $this->getDays(), true) && $i < 7) {
