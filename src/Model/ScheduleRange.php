@@ -84,7 +84,7 @@ class ScheduleRange extends DataObject
         );
 
         if ($this->ID === null) {
-            foreach ($fields->dataFields() as $field) {
+            foreach ($fields->getDataFields() as $field) {
                 //delete all included fields
                 $fields->removeByName($field->Name);
             }
